@@ -1,3 +1,5 @@
+import live from '../../utils/live.js';
+import { confirmaMasa } from '../../api/adminClient.js';
 import { useEffect, useRef, useState } from 'react';
 import { useAdminAuth } from '../../context/AdminAuthContext.jsx';
 import { useModal } from '../../context/ModalContext.jsx';
@@ -106,8 +108,8 @@ export default function AdminComenzi() {
 
   useEffect(() => {
     incarca();
-    const interval = setInterval(incarca, 4000);
-    return () => clearInterval(interval);
+    const interval = live(incarca);
+    return () => interval();
   }, [token]);
 
   async function schimbaStatus(comanda, statusNou) {
@@ -151,14 +153,22 @@ export default function AdminComenzi() {
           return (
             <div className={'card-comanda-admin stare-' + comanda.status.toLowerCase()} key={comanda.id}>
               <div className="card-comanda-admin-antet">
-                <span className="masa-eticheta">Masa {comanda.vizita.masa.numar}</span>
+                <span className="masa-eticheta">Masa {comanda.vizita.masa.numar}
+                  {comanda.numeClient && ` · ${comanda.numeClient}`}</span>
                 <span className="timp-eticheta">{timpScurs(comanda.creatLa)}</span>
               </div>
+
+              {!comanda.vizita.confirmata && (
+                <button className="buton-secundar" onClick={() => confirmaMasa(token, comanda.vizitaId).catch((e) => alert(e.message))}>
+                  Confirmă că la masă e cineva
+                </button>
+              )}
 
               <ul className="card-comanda-itemi">
                 {comanda.itemi.map((item) => (
                   <li key={item.id}>
                     {item.cantitate} × {item.produs.nume}
+                    {item.observatii && <em className="observatie">{item.observatii}</em>}
                   </li>
                 ))}
               </ul>

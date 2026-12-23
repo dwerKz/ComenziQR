@@ -15,7 +15,7 @@ async function creeaza(req, res) {
     return res.status(400).json({ eroare: 'Numele categoriei este obligatoriu' });
   }
 
-  const categorie = await prisma.categorie.create({ data: { nume, ordine: ordine ?? 0 } });
+  const categorie = await prisma.categorie.create({ data: { nume, numeEn: req.body.numeEn || null, ordine: ordine ?? 0 } });
   res.status(201).json(categorie);
 }
 
@@ -25,7 +25,7 @@ async function actualizeaza(req, res) {
 
   const categorie = await prisma.categorie.update({
     where: { id },
-    data: { ...(nume !== undefined && { nume }), ...(ordine !== undefined && { ordine }) },
+    data: { ...(nume !== undefined && { nume }), ...(req.body.numeEn !== undefined && { numeEn: req.body.numeEn || null }), ...(ordine !== undefined && { ordine }) },
   });
   res.json(categorie);
 }

@@ -10,7 +10,14 @@ export function SesiuneProvider({ children }) {
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
 
-  const [modAcces, setModAcces] = useState(null);
+  const [salvat] = useState(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem('acces_' + id)) || {};
+    } catch {
+      return {};
+    }
+  });
+  const [modAcces, setModAcces] = useState(salvat.modAcces || null);
   const [masa, setMasa] = useState(null);
   const [vizitaId, setVizitaId] = useState(null);
   const [stare, setStare] = useState('init');
@@ -45,7 +52,10 @@ export function SesiuneProvider({ children }) {
       });
   }, [modAcces, id, token]);
 
-  const [nume, setNume] = useState(null);
+  const [nume, setNume] = useState(salvat.nume || null);
+  useEffect(() => {
+    if (modAcces) sessionStorage.setItem('acces_' + id, JSON.stringify({ modAcces, nume }));
+  }, [id, modAcces, nume]);
 
   function continuaCaVizitator() {
     setModAcces('vizitator');

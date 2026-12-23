@@ -1,3 +1,4 @@
+import live from '../../utils/live.js';
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { useAdminAuth } from '../../context/AdminAuthContext.jsx';
@@ -37,7 +38,7 @@ function CardMasa({ masa, onInchideVizita, onRedenumeste, onRegenereazaToken }) 
 
   async function inchide() {
     const confirmat = await confirma(
-      'Închizi vizita mesei ' + masa.numar + '? Folosește asta doar dacă clientul a plătit direct, fără „Cere nota" din aplicație.'
+      'Închizi vizita mesei ' + masa.numar + '? Confirmă doar după ce ai încasat banii.'
     );
     if (!confirmat) return;
 
@@ -149,7 +150,11 @@ export default function AdminMese() {
       .catch((e) => setEroare(e.message || 'Nu am putut încărca mesele.'));
   }
 
-  useEffect(incarca, [token]);
+  useEffect(() => {
+    incarca();
+    const interval = live(incarca);
+    return () => interval();
+  }, [token]);
 
   async function adaugaMasa(e) {
     e.preventDefault();

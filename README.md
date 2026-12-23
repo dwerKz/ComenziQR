@@ -42,17 +42,23 @@ npm install
 cp .env.example .env
 ```
 
-Open `.env` and set `DATABASE_URL` to your own PostgreSQL connection, and change `JWT_SECRET` to something you made up (don't leave the placeholder in there).
+Open `.env` and set `DATABASE_URL` to your own PostgreSQL connection, and change `JWT_SECRET` to a random string of at least 32 characters (the server refuses to start otherwise).
 
 ```bash
-npm run prisma:migrate -- --name init
+npm run prisma:migrate
 npm run seed
 npm run dev
 ```
 
 The server runs on port `4000` by default.
 
-The seed script creates an admin account: **admin@restaurant.ro** / **admin123**. Change that password before this ever goes anywhere public.
+The seed script creates an admin account: **admin@restaurant.ro** and prints a random password (or uses `ADMIN_PAROLA` if set).
+
+Run the tests (no database needed) with `npm test` inside `backend/`.
+
+## Security
+
+Scanning a table's QR code returns a signed visit token; every order and bill request must send it and only works for that visit. Admin login is rate limited and uploads accept only JPG, PNG, WebP and GIF.
 
 ### Frontend
 
@@ -89,3 +95,19 @@ Payment is fully simulated. No real processor is connected anywhere.
 Each order item stores its own price at the time of ordering, separate from the product's current price. So if you change a price in the admin panel later, it won't retroactively change what past orders show as their total.
 
 You can't delete a category or product if it's already in use (a category with products in it, or a product that's shown up in an order). The admin panel nudges you to disable it instead. This is mostly to avoid breaking foreign key relationships and losing order history.
+
+## Live demo (Render)
+
+New > Blueprint, pick this repository. Then put the External Database URL in `backend/.env` and run `npm run seed` once from `backend/`. The free database expires after 30 days.
+
+## Demo data
+
+`npm run seed` also creates 40 synthetic past orders, so pairing suggestions and the wait-time estimate have something to show. They are not real data.
+
+## Staff accounts
+
+`npm run admin:creeaza -- email parola bucatar` (or `ospatar`, `admin`). The kitchen sees only orders, waiters also see tables.
+
+## Online payment (test mode)
+
+Set `STRIPE_SECRET_KEY=sk_test_...` in `backend/.env`. Without it the option reports that it is not configured. There is no webhook: the bill is closed when the customer returns from Stripe.

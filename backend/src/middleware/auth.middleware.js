@@ -16,4 +16,7 @@ function verificaAdmin(req, res, next) {
   }
 }
 
-module.exports = { verificaAdmin };
+const permite = (...roluri) => (req, res, next) =>
+  roluri.includes(req.utilizator.rol) ? next() : res.status(403).json({ eroare: 'Contul tău nu are acces aici' });
+
+module.exports = { verificaAdmin, permite };

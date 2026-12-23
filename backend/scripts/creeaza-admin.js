@@ -2,10 +2,10 @@ const bcrypt = require('bcryptjs');
 const prisma = require('../src/lib/prisma');
 
 async function main() {
-  const [, , email, parola] = process.argv;
+  const [, , email, parola, rol = 'admin'] = process.argv;
 
-  if (!email || !parola) {
-    console.log('Folosire: npm run admin:creeaza -- email@exemplu.ro parolaTa');
+  if (!email || !parola || !['admin', 'ospatar', 'bucatar'].includes(rol)) {
+    console.log('Folosire: npm run admin:creeaza -- email@exemplu.ro parolaTa [admin|ospatar|bucatar]');
     process.exit(1);
   }
 
@@ -13,11 +13,11 @@ async function main() {
 
   const utilizator = await prisma.utilizator.upsert({
     where: { email },
-    update: { parolaHash },
-    create: { email, parolaHash, rol: 'admin' },
+    update: { parolaHash, rol },
+    create: { email, parolaHash, rol },
   });
 
-  console.log('Cont admin gata: ' + utilizator.email);
+  console.log('Cont ' + rol + ' gata: ' + utilizator.email);
 }
 
 main()

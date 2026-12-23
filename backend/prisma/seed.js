@@ -5,6 +5,9 @@ const crypto = require('crypto');
 const prisma = new PrismaClient();
 
 async function main() {
+  if (process.env.NODE_ENV === 'production') throw new Error('Seed-ul șterge toate datele: nu în producție');
+  const parolaAdmin = process.env.ADMIN_PAROLA || crypto.randomBytes(9).toString('base64url');
+  await prisma.evaluare.deleteMany();
   await prisma.istoricStatus.deleteMany();
   await prisma.itemComanda.deleteMany();
   await prisma.comanda.deleteMany();
@@ -216,7 +219,7 @@ async function main() {
     )
   );
 
-  const parolaHash = await bcrypt.hash('admin123', 10);
+  const parolaHash = await bcrypt.hash(parolaAdmin, 10);
   await prisma.utilizator.create({
     data: {
       email: 'admin@restaurant.ro',
@@ -268,6 +271,50 @@ async function main() {
     ],
   });
 
+  // Istoric sintetic, doar pentru demo (recomandări și timp estimat)
+  const perechi = [[9, 14], [10, 15], [4, 15], [7, 11], [2, 13]];
+  for (let i = 0; i < 40; i++) {
+    const ales = perechi[i % perechi.length].map((n) => produse[n]);
+    const creatLa = new Date(Date.now() - (i + 1) * 3600000);
+    await prisma.vizita.create({
+      data: {
+        masaId: mese[i % 10].id,
+        status: 'INCHISA',
+        inceputLa: creatLa,
+        sfarsitLa: creatLa,
+        comenzi: {
+          create: {
+            status: 'SERVITA',
+            creatLa,
+            total: Number(ales[0].pret) + Number(ales[1].pret),
+            itemi: { create: ales.map((p) => ({ produsId: p.id, cantitate: 1, pretUnitar: p.pret })) },
+            istoric: { create: { statusNou: 'GATA', schimbatLa: new Date(creatLa.getTime() + (10 + (i % 9)) * 60000) } },
+          },
+        },
+      },
+    });
+  }
+
+  // Traduceri pentru demo
+  const EN = {
+    Aperitive: 'Starters', 'Ciorbe și supe': 'Soups', 'Feluri principale': 'Mains', 'Paste și rizoto': 'Pasta and risotto',
+    Deserturi: 'Desserts', 'Băuturi': 'Drinks', 'Tartar de vită': 'Beef tartare', 'Bruschete cu roșii și busuioc': 'Tomato and basil bruschetta',
+    'Ciorbă de burtă': 'Tripe soup', 'Supă cremă de ciuperci': 'Cream of mushroom soup', 'Mușchi de vită la grătar': 'Grilled beef tenderloin',
+    'Piept de pui cu sos de ciuperci': 'Chicken breast with mushroom sauce', 'Somon la grătar cu legume': 'Grilled salmon with vegetables',
+    'Paste carbonara': 'Pasta carbonara', 'Rizoto cu ciuperci porcini': 'Porcini risotto', 'Papanași cu smântână și dulceață': 'Papanași with sour cream and jam',
+    'Apă minerală 0.5L': 'Mineral water 0.5L', 'Limonadă de casă': 'Homemade lemonade', 'Vin roșu (pahar 150ml)': 'Red wine (150ml glass)',
+  };
+  const ALERGENI = { gluten: 'gluten', 'lactoză': 'dairy', lapte: 'milk', 'ouă': 'eggs', 'pește': 'fish', 'țelină': 'celery', 'muștar': 'mustard', 'sulfiți': 'sulphites' };
+  for (const [nume, numeEn] of Object.entries(EN)) {
+    await prisma.categorie.updateMany({ where: { nume }, data: { numeEn } });
+    await prisma.produs.updateMany({ where: { nume }, data: { numeEn } });
+  }
+  for (const p of await prisma.produs.findMany({ where: { alergeni: { not: null } } })) {
+    const alergeniEn = p.alergeni.split(',').map((a) => ALERGENI[a.trim().toLowerCase()] || a.trim()).join(', ');
+    await prisma.produs.update({ where: { id: p.id }, data: { alergeniEn } });
+  }
+
+  console.log('Admin: admin@restaurant.ro / ' + parolaAdmin);
   console.log('Seed complet: ' + produse.length + ' produse, ' + mese.length + ' mese.');
 }
 

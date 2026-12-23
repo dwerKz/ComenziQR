@@ -1,1015 +1,121 @@
-:root {
-  --ink: #211f1d;
-  --ink-muted: #6b6560;
-  --paper: #ffffff;
-  --paper-alt: #f7f5f2;
-  --accent: #6b2c46;
-  --line: #e4e0da;
-  --radius: 10px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--paper-alt);
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-h3 {
-  font-family: 'Fraunces', serif;
-  font-weight: 500;
-  margin: 0;
-}
-
-button {
-  font-family: inherit;
-}
-
-.ecran-acces,
-.ecran-fara-masa {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  padding: 32px 24px;
-  max-width: 420px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.ecran-acces h1,
-.ecran-fara-masa h1 {
-  font-size: 28px;
-}
-
-.buton-principal,
-.buton-secundar {
-  width: 100%;
-  padding: 14px 20px;
-  border-radius: var(--radius);
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.buton-principal {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-}
-
-.buton-secundar {
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--ink);
-}
-
-.nota-info {
-  font-size: 14px;
-  color: var(--ink-muted);
-}
-
-.stare-mesaj {
-  text-align: center;
-  padding: 48px 24px;
-  color: var(--ink-muted);
-  font-size: 15px;
-}
-
-.stare-eroare {
-  color: var(--accent);
-}
-
-.antet-masa {
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  padding: 14px 20px;
-  font-size: 14px;
-  color: var(--ink-muted);
-  z-index: 10;
-}
-
-.meniu {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 8px 20px 100px;
-}
-
-.categorie {
-  margin-top: 32px;
-}
-
-.categorie h2 {
-  font-size: 22px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-}
-
-.lista-produse {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.produs-titlu {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.produs-titlu h3 {
-  font-size: 17px;
-}
-
-.produs-pret {
-  font-size: 15px;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.produs-descriere {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: var(--ink-muted);
-  line-height: 1.5;
-}
-
-.produs-alergeni {
-  margin: 6px 0 0;
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-
-.produs {
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-  cursor: pointer;
-}
-
-.produs:last-child {
-  border-bottom: none;
-}
-
-.produs-indisponibil {
-  opacity: 0.5;
-}
-
-.camp-nume {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  font-size: 16px;
-}
-
-.buton-inapoi {
-  display: block;
-  background: none;
-  border: none;
-  color: var(--ink-muted);
-  font-size: 14px;
-  padding: 16px 20px 0;
-  cursor: pointer;
-}
-
-.produs-detalii {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 8px 20px 120px;
-}
-
-.produs-imagine {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius);
-  margin: 16px 0;
-}
-
-.produs-detalii h1 {
-  font-size: 24px;
-}
-
-.produs-pret-mare {
-  font-size: 18px;
-  color: var(--accent);
-  margin: 8px 0 16px;
-}
-
-.produs-meta {
-  font-size: 14px;
-  color: var(--ink-muted);
-  line-height: 1.5;
-  margin: 8px 0;
-}
-
-.bara-adaugare {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--paper);
-  border-top: 1px solid var(--line);
-  padding: 14px 20px;
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.bara-adaugare .buton-principal {
-  flex: 1;
-}
-
-.selector-cantitate {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 8px 14px;
-}
-
-.selector-cantitate button {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  color: var(--ink);
-}
-
-.bara-cos {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  max-width: 600px;
-  margin: 0 auto;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius);
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.bara-cos-numar {
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  width: 22px;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-}
-
-.bara-cos span:nth-child(2) {
-  flex: 1;
-  text-align: left;
-}
-
-.cos {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 8px 20px 48px;
-}
-
-.cos h1 {
-  font-size: 24px;
-  margin: 16px 0;
-}
-
-.lista-cos {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.articol-cos {
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-}
-
-.articol-cos-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.articol-cos-control {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 10px;
-}
-
-.buton-elimina {
-  background: none;
-  border: none;
-  color: var(--ink-muted);
-  font-size: 13px;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.total-cos {
-  display: flex;
-  justify-content: space-between;
-  font-size: 18px;
-  margin: 24px 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--ink);
-}
-
-.comenzile-tale {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 8px 20px 48px;
-}
-
-.comenzile-tale h1 {
-  font-size: 24px;
-  margin: 16px 0;
-}
-
-.card-comanda {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  margin-bottom: 16px;
-}
-
-.card-comanda-antet {
-  display: flex;
-  justify-content: space-between;
-  font-size: 15px;
-  margin-bottom: 8px;
-}
-
-.card-comanda-itemi {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.eticheta-anulata {
-  color: var(--accent);
-  font-size: 14px;
-  margin: 12px 0 0;
-}
-
-.progres-status {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 16px;
-  gap: 4px;
-}
-
-.etapa-status {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--ink-muted);
-  text-align: center;
-}
-
-.etapa-punct {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--line);
-}
-
-.etapa-complet .etapa-punct {
-  background: var(--accent);
-}
-
-.etapa-curent .etapa-punct {
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(107, 44, 70, 0.15);
-}
-
-.etapa-complet,
-.etapa-curent {
-  color: var(--ink);
-}
-
-.actiuni-comenzi {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.nota-plata {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 8px 20px 48px;
-}
-
-.nota-plata h1 {
-  font-size: 24px;
-  margin: 16px 0;
-}
-
-.articol-nota {
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-}
-
-.optiuni-plata {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.mesaj-multumire {
-  text-align: center;
-  font-size: 18px;
-  padding: 32px 0;
-  color: var(--accent);
-}
-
-.ecran-login-admin {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.ecran-login-admin form {
-  width: 100%;
-  max-width: 360px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.ecran-login-admin h1 {
-  font-size: 22px;
-  margin-bottom: 8px;
-}
-
-.ecran-login-admin input {
-  padding: 12px 14px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  font-size: 16px;
-}
-
-.layout-admin {
-  min-height: 100vh;
-}
-
-.antet-admin {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 16px 24px;
-  border-bottom: 1px solid var(--line);
-}
-
-.antet-admin-titlu {
-  font-family: 'Fraunces', serif;
-  font-weight: 600;
-}
-
-.nav-admin {
-  display: flex;
-  gap: 16px;
-  flex: 1;
-}
-
-.nav-admin a {
-  color: var(--ink-muted);
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.buton-iesire {
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 8px 14px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.continut-admin {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
-.admin-meniu-antet {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-}
-
-.admin-categorie {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  margin-bottom: 20px;
-}
-
-.admin-categorie-antet {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.actiuni-rand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.buton-text {
-  background: none;
-  border: none;
-  color: var(--accent);
-  font-size: 13px;
-  cursor: pointer;
-  padding: 0;
-}
-
-.buton-pericol {
-  color: #a33;
-}
-
-.admin-lista-produse {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.admin-rand-produs {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.admin-rand-produs:last-child {
-  border-bottom: none;
-}
-
-.admin-rand-produs-info {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-}
-
-.comutator {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.formular-categorie {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.formular-categorie input {
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  font-size: 14px;
-}
-
-.camp-ordine {
-  width: 70px;
-}
-
-.formular-produs {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  margin: 8px 0;
-}
-
-.formular-produs label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-.formular-produs input,
-.formular-produs select,
-.formular-produs textarea {
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  font-size: 14px;
-  font-family: inherit;
-}
-
-.camp-checkbox {
-  flex-direction: row !important;
-  align-items: center;
-  gap: 8px !important;
-}
-
-.previzualizare-imagine {
-  width: 120px;
-  height: 90px;
-  object-fit: cover;
-  border-radius: var(--radius);
-}
-
-.actiuni-formular {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.actiuni-formular .buton-principal,
-.actiuni-formular .buton-secundar {
-  width: auto;
-  padding: 10px 18px;
-}
-
-.grid-comenzi {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-.card-comanda-admin {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
-  border-left: 4px solid var(--line);
-}
-
-.card-comanda-admin.stare-in_asteptare {
-  border-left-color: #b8860b;
-}
-
-.card-comanda-admin.stare-in_preparare {
-  border-left-color: var(--accent);
-}
-
-.card-comanda-admin.stare-gata {
-  border-left-color: #2f7d4f;
-}
-
-.card-comanda-admin-antet {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.masa-eticheta {
-  font-weight: 600;
-}
-
-.timp-eticheta {
-  color: var(--ink-muted);
-}
-
-.card-comanda-admin-status {
-  font-size: 12px;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  margin: 10px 0;
-}
-
-.actiuni-comanda-admin {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.actiuni-comanda-admin .buton-principal {
-  width: 100%;
-  padding: 10px;
-}
-
-.formular-masa-noua {
-  display: flex;
-  gap: 10px;
-}
-
-.formular-masa-noua input {
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  font-size: 14px;
-  width: 120px;
-}
-
-.formular-masa-noua .buton-principal {
-  width: auto;
-  padding: 10px 18px;
-}
-
-.grid-mese {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
-}
-
-.card-masa {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
-  text-align: center;
-}
-
-.card-masa-ocupata {
-  border-color: var(--accent);
-}
-
-.card-masa-antet {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-
-.stare-masa {
-  color: var(--ink-muted);
-}
-
-.qr-masa {
-  width: 100%;
-  max-width: 160px;
-  margin: 0 auto;
-}
-
-.link-masa {
-  font-size: 11px;
-  color: var(--ink-muted);
-  word-break: break-all;
-  margin-top: 8px;
-}
-
-.buton-sunet {
-  width: auto;
-  padding: 8px 14px;
-  font-size: 13px;
-}
-
-.buton-inchide-vizita {
-  width: 100%;
-  margin-top: 10px;
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
-  text-align: center;
-}
-
-.incarcare {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 48px 0;
-  color: var(--ink-muted);
-  font-size: 14px;
-}
-
-.spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--line);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: rotire 0.7s linear infinite;
-}
-
-@keyframes rotire {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.ecran-eroare-critica {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px;
-  gap: 14px;
-}
-
-.ecran-eroare-critica h1 {
-  font-size: 22px;
-}
-
-.ecran-eroare-critica .buton-principal {
-  width: auto;
-  padding: 12px 24px;
-}
-
-@media (max-width: 640px) {
-  .antet-admin {
-    flex-wrap: wrap;
-    row-gap: 12px;
-  }
-
-  .nav-admin {
-    order: 3;
-    width: 100%;
-  }
-
-  .continut-admin {
-    padding: 16px;
-  }
-
-  .grid-comenzi,
-  .grid-mese {
-    grid-template-columns: 1fr;
-  }
-
-  .formular-masa-noua {
-    flex-wrap: wrap;
-  }
-
-  .admin-meniu-antet {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-}
-
-@media (max-width: 380px) {
-  .meniu,
-  .produs-detalii,
-  .cos,
-  .comenzile-tale,
-  .nota-plata {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-}
-
-.eticheta-indisponibil {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 12px;
-  color: var(--accent);
-}
-
-.modal-fundal {
-  position: fixed;
-  inset: 0;
-  background: rgba(33, 31, 29, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 100;
-}
-
-.modal-caseta {
-  background: var(--paper);
-  border-radius: var(--radius);
-  padding: 24px;
-  max-width: 380px;
-  width: 100%;
-}
-
-.modal-caseta p {
-  font-size: 15px;
-  line-height: 1.5;
-  margin: 0 0 20px;
-}
-
-.modal-actiuni {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.modal-actiuni .buton-principal,
-.modal-actiuni .buton-secundar {
-  width: auto;
-  padding: 10px 18px;
-}
-
-.formular-redenumire-masa {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-}
-
-.formular-redenumire-masa input {
-  width: 70px;
-  padding: 6px 8px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  font-size: 14px;
-}
-
-.actiuni-admin-mese {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.buton-regenereaza-token,
-.card-masa .buton-inchide-vizita {
-  display: block;
-  width: 100%;
-  text-align: center;
-  margin-top: 8px;
-}
-
-.zona-printare {
-  display: none;
-}
-
-@media print {
-  body * {
-    visibility: hidden;
-  }
-
-  .zona-printare,
-  .zona-printare * {
-    visibility: visible;
-  }
-
-  .zona-printare {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 24px;
-  }
-
-  .card-printare-masa {
-    text-align: center;
-    break-inside: avoid;
-  }
-
-  .card-printare-masa img {
-    width: 100%;
-    max-width: 200px;
-  }
-
-  .card-printare-masa p {
-    font-size: 16px;
-    font-weight: 600;
-    margin-top: 8px;
-  }
-}
+:root{--bg:#f4f5f3;--paper:#fff;--paper-alt:#f4f5f3;--ink:#141615;--muted:#646a67;--ink-muted:#646a67;--line:#e5e7e4;--accent:#7a2839;--r:18px;--radius:12px;--shadow:0 1px 2px #1416150a,0 8px 24px #1416150a;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,48px);letter-spacing:-.01em}h2{font-size:28px}h3{font-size:22px}
+button{font:inherit;cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{font:inherit;font-size:16px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);min-width:0}
+input:focus,textarea:focus,select:focus{border-color:var(--ink)}
+
+.buton-principal,.buton-secundar{width:100%;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:600;border:1px solid var(--ink);transition:transform .15s,background .15s}
+.buton-principal{background:var(--ink);color:#fff}.buton-principal:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+.buton-secundar{background:none;border-color:#cfd3ce}.buton-secundar:hover:not(:disabled){border-color:var(--ink)}
+button:active:not(:disabled){transform:scale(.98)}
+.buton-text{background:none;border:0;padding:6px 0;color:var(--accent);font-weight:600;font-size:13px}
+.buton-pericol{color:#b3261e}
+.buton-inapoi{display:block;background:none;border:0;padding:8px 0;color:var(--muted);font-weight:600;font-size:14px}
+.buton-elimina{background:none;border:0;color:var(--muted);font-size:13px}
+
+.ecran-acces,.ecran-fara-masa,.ecran-eroare-critica{min-height:100vh;max-width:440px;margin:auto;padding:32px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
+.ecran-acces form{display:flex;flex-direction:column;gap:12px}
+.nota-info{font-size:14px;color:var(--muted);margin:8px 0}
+.stare-mesaj{text-align:center;padding:40px 20px;color:var(--muted)}.stare-eroare,.eticheta-anulata{color:var(--accent)}
+
+.antet-masa{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;padding:0 20px;background:#f4f5f3d9;backdrop-filter:blur(14px);font:400 26px var(--serif)}
+.buton-ospatar{position:fixed;top:12px;right:16px;z-index:20;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);box-shadow:var(--shadow);font-size:13px;font-weight:600}
+.buton-limba{margin-left:12px;height:30px;min-width:42px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:700 12px 'Manrope',sans-serif}
+.ecran-acces .buton-limba{align-self:center;margin:0}
+
+.meniu{max-width:960px;margin:auto;padding:8px 16px 120px}
+.meniu>.camp-nume{width:100%;border-radius:999px}
+.bara-categorii{position:sticky;top:64px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:var(--bg);scrollbar-width:none}
+.bara-categorii button,.filtru-alergeni button{flex:none;min-height:38px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:13px;font-weight:600}
+.filtru-alergeni{border:0;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}.filtru-alergeni legend{font-size:13px;color:var(--muted);padding:0 0 8px}.filtru-alergeni p{width:100%;font-size:12px}
+.filtru-alergeni button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.categorie{margin-top:36px;scroll-margin-top:130px}.categorie h2{font-size:36px}
+.lista-produse{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;margin-top:16px}
+.produs{position:relative;display:flow-root;padding:18px 18px 60px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:box-shadow .2s,transform .2s}
+.produs:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.produs::after{content:'+';position:absolute;right:14px;bottom:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-size:20px}
+.produs-indisponibil{opacity:.5}.produs-indisponibil::after{display:none}
+.produs-mini{float:right;width:88px;height:88px;margin-left:14px;object-fit:cover;border-radius:14px}
+.produs-titlu{display:contents}.produs-titlu h3{font-size:24px}
+.produs-pret{font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.produs-pret s{color:var(--muted);font-weight:400}
+.produs-titlu .produs-pret{position:absolute;left:18px;bottom:22px}
+.produs-descriere{margin:6px 0 0;color:var(--muted);font-size:14px}
+.produs-alergeni{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.eticheta-indisponibil{display:inline-block;margin-top:8px;font-size:12px;color:var(--accent)}
+
+.produs-detalii,.cos,.comenzile-tale,.nota-plata{max-width:640px;margin:auto;padding:12px 20px 130px}
+.cos h1,.comenzile-tale h1,.nota-plata h1{margin:8px 0 20px}
+.produs-imagine{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;margin:8px 0 20px}
+.produs-pret-mare{font-size:20px;font-weight:700;margin:12px 0}.produs-meta{font-size:14px;color:var(--muted)}
+.camp-observatii{display:flex;flex-direction:column;gap:6px;margin-top:20px;font-size:13px;font-weight:600}
+.observatie{display:block;font-size:13px;font-style:italic;color:var(--accent)}
+.recomandari,.evaluare,.pe-persoane{margin-top:28px}
+.bara-adaugare,.bara-cos{position:fixed;z-index:15;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:600px;margin:auto;border-radius:999px;box-shadow:0 12px 32px #14161533}
+.bara-adaugare{display:flex;gap:10px;padding:8px;background:var(--paper);border:1px solid var(--line)}.bara-adaugare .buton-principal{flex:1}
+.selector-cantitate{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:999px}
+.selector-cantitate button{width:38px;height:38px;border:0;border-radius:50%;background:var(--bg);font-size:18px}.selector-cantitate span{min-width:20px;text-align:center;font-weight:700}
+.bara-cos{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 24px 0 14px;border:0;background:var(--ink);color:#fff;font-weight:600}
+.bara-cos span:nth-child(2){flex:1;text-align:left}.bara-cos-numar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ffffff26}
+
+.lista-cos,.optiuni-plata,.actiuni-comenzi{display:flex;flex-direction:column;gap:10px}.actiuni-comenzi,.optiuni-plata{margin-top:16px}
+.articol-cos,.card-comanda,.card-comanda-admin,.card-masa,.admin-categorie,.formular-produs,.statistici table{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.articol-cos-info,.articol-cos-control,.card-comanda-antet,.card-comanda-admin-antet,.total-cos,.articol-nota{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.articol-cos-control{margin-top:12px}
+.articol-nota{padding:12px 0;border-bottom:1px solid var(--line)}
+.total-cos{margin:24px 0;padding-top:16px;border-top:1px solid var(--ink);font:400 28px var(--serif)}
+.card-comanda{margin-bottom:12px}.card-comanda-antet{font-weight:700}
+.card-comanda-itemi{list-style:none;margin:10px 0;padding:0;color:var(--muted)}
+.progres-status{display:flex;gap:6px;margin-top:14px}
+.etapa-status{flex:1;display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--muted)}
+.etapa-punct{height:4px;border-radius:4px;background:var(--line)}
+.etapa-complet .etapa-punct,.etapa-curent .etapa-punct{background:var(--accent)}.etapa-curent{color:var(--ink);font-weight:700}
+.mesaj-multumire{text-align:center;padding:32px 0;font:400 28px var(--serif)}
+.evaluare div{display:flex;flex-wrap:wrap;align-items:center}.evaluare span{flex:1;min-width:140px}
+.evaluare button{width:40px;height:44px;border:0;background:none;font-size:24px;color:#d5d8d4}.evaluare button[aria-pressed=true]{color:var(--accent)}
+.alerta-nota{margin:0;padding:14px 24px;background:#fdf1d8;border-bottom:1px solid #ecd9a6;font-weight:600;text-align:center}
+
+.ecran-login-admin{min-height:100vh;display:grid;place-items:center;padding:20px}
+.ecran-login-admin form{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px;padding:32px;background:var(--paper);border-radius:24px;box-shadow:var(--shadow)}
+.antet-admin{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+.antet-admin-titlu{font:400 24px var(--serif)}
+.nav-admin{display:flex;flex:1;gap:4px;overflow-x:auto}
+.nav-admin a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
+.nav-admin a:hover{background:var(--bg)}.nav-admin a.active,.nav-admin a[aria-current=page]{background:var(--ink);color:#fff}
+.buton-iesire{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:none;font-size:13px}
+.continut-admin{max-width:1160px;margin:auto;padding:28px 20px}
+.admin-meniu-antet,.admin-categorie-antet,.admin-rand-produs,.card-masa-antet{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-meniu-antet{margin-bottom:24px}.admin-meniu-antet button{width:auto}
+.admin-categorie{margin-bottom:16px}
+.admin-rand-produs{padding:12px 0;border-top:1px solid var(--line)}
+.admin-lista-produse{display:flex;flex-direction:column}
+.admin-rand-produs-info,.actiuni-rand,.actiuni-admin-mese,.comutator{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.comutator{gap:6px;font-size:13px;color:var(--muted)}
+.formular-categorie,.formular-masa-noua,.formular-redenumire-masa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.formular-masa-noua button,.actiuni-formular button,.modal-actiuni button,.buton-sunet,.ecran-eroare-critica button{width:auto}
+.camp-ordine{width:90px}.formular-redenumire-masa{margin:0;flex:1}.formular-redenumire-masa input{width:80px}
+.formular-produs{display:flex;flex-direction:column;gap:12px;margin:10px 0}
+.formular-produs label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.formular-produs .camp-checkbox{flex-direction:row;align-items:center;gap:8px}
+.previzualizare-imagine{width:120px;height:90px;object-fit:cover;border-radius:var(--radius)}
+.actiuni-formular,.modal-actiuni{display:flex;justify-content:flex-end;gap:10px}
+.grid-comenzi,.grid-mese{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px;margin-top:16px}
+.card-comanda-admin{border-top:4px solid var(--line);box-shadow:var(--shadow)}
+.stare-in_asteptare{border-top-color:#c58a1c}.stare-in_preparare{border-top-color:var(--accent)}.stare-gata{border-top-color:#2f7d4f}
+.masa-eticheta{font:400 24px var(--serif)}.timp-eticheta,.stare-masa{color:var(--muted);font-size:13px}
+.card-comanda-admin-status{display:inline-block;margin:4px 0 12px;padding:3px 12px;border-radius:999px;background:var(--bg);font-size:12px;font-weight:700}
+.actiuni-comanda-admin{display:flex;flex-direction:column;gap:8px}
+.card-masa{text-align:center}.card-masa-ocupata{border-color:var(--accent)}
+.qr-masa{width:100%;max-width:160px;margin:auto}.link-masa{margin-top:8px;font-size:11px;color:var(--muted);word-break:break-all}
+.buton-inchide-vizita,.buton-regenereaza-token{display:block;width:100%;margin-top:8px;text-align:center}
+.statistici table{width:100%;margin:12px 0 32px;border-spacing:0;padding:6px 18px}.statistici td,.statistici th{padding:12px 4px;text-align:left;border-bottom:1px solid var(--line)}.statistici tr:last-child td{border:0}
+.modal-fundal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#14161580;backdrop-filter:blur(4px)}
+.modal-caseta{width:100%;max-width:400px;padding:28px;border-radius:24px;background:var(--paper)}
+.incarcare{display:flex;justify-content:center;align-items:center;gap:10px;padding:48px 0;color:var(--muted)}
+.spinner{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:rotire .7s linear infinite}
+@keyframes rotire{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.zona-printare{display:none}
+@media print{body *{visibility:hidden}.zona-printare,.zona-printare *{visibility:visible}.zona-printare{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:absolute;top:0;left:0;width:100%;padding:24px}.card-printare-masa{text-align:center;break-inside:avoid}.card-printare-masa img{width:100%;max-width:200px}.card-printare-masa p{font-size:16px;font-weight:600;margin-top:8px}}

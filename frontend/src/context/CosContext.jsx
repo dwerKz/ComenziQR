@@ -1,15 +1,31 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import { localizeaza } from '../utils/i18n.js';
+import { cuOferta } from '../utils/oferta.js';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const CosContext = createContext(null);
 
-export function CosProvider({ children }) {
-  const [articole, setArticole] = useState({});
+export function CosProvider({ children, vizitaId }) {
+  const cheieStocare = 'cos_' + vizitaId;
+  const [articole, setArticole] = useState(() => {
+    try {
+      return localizeaza(JSON.parse(sessionStorage.getItem(cheieStocare))) || {};
+    } catch {
+      return {};
+    }
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(cheieStocare, JSON.stringify(articole));
+    } catch {}
+  }, [cheieStocare, articole]);
 
-  function adaugaInCos(produs, cantitate = 1) {
+  function adaugaInCos(produs, cantitate = 1, observatii = '') {
+    produs = cuOferta(produs);
+    const cheie = produs.id + '|' + observatii;
     setArticole((prev) => {
-      const existent = prev[produs.id];
+      const existent = prev[cheie];
       const cantitateNoua = (existent?.cantitate || 0) + cantitate;
-      return { ...prev, [produs.id]: { produs, cantitate: cantitateNoua } };
+      return { ...prev, [cheie]: { cheie, observatii, produs, cantitate: cantitateNoua } };
     });
   }
 

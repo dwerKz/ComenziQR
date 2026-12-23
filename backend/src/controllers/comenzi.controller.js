@@ -1,3 +1,4 @@
+const pretCurent = require('../utils/oferta');
 const prisma = require('../lib/prisma');
 
 const TRANZITII_VALIDE = {
@@ -10,14 +11,15 @@ const TRANZITII_VALIDE = {
 
 async function creeazaComanda(req, res) {
   const { vizitaId, itemi } = req.body;
+  const numeClient = String(req.body.numeClient || '').trim().slice(0, 40) || null;
 
-  if (!Number.isInteger(vizitaId) || !Array.isArray(itemi) || itemi.length === 0) {
+  if (!Number.isInteger(vizitaId) || !Array.isArray(itemi) || itemi.length === 0 || itemi.length > 50 || !itemi.every(Boolean)) {
     return res.status(400).json({ eroare: 'Cerere invalidă' });
   }
 
   const vizita = await prisma.vizita.findUnique({ where: { id: vizitaId } });
 
-  if (!vizita || vizita.status !== 'ACTIVA') {
+  if (!vizita || vizita.status === 'INCHISA') {
     return res.status(404).json({ eroare: 'Vizită inexistentă sau închisă' });
   }
 
@@ -38,18 +40,19 @@ async function creeazaComanda(req, res) {
     if (!produs.disponibil) {
       return res.status(409).json({ eroare: 'Produsul "' + produs.nume + '" nu mai este disponibil' });
     }
-    if (!Number.isInteger(cantitate) || cantitate < 1) {
+    if (!Number.isInteger(cantitate) || cantitate < 1 || cantitate > 50) {
       return res.status(400).json({ eroare: 'Cantitate invalidă pentru ' + produs.nume });
     }
 
-    const pretUnitar = Number(produs.pret);
+    const pretUnitar = pretCurent(produs);
     total += pretUnitar * cantitate;
-    itemiDeCreat.push({ produsId: produs.id, cantitate, pretUnitar });
+    itemiDeCreat.push({ produsId: produs.id, cantitate, pretUnitar, observatii: String(item.observatii || '').trim().slice(0, 140) || null });
   }
 
   const comanda = await prisma.comanda.create({
     data: {
       vizitaId,
+      numeClient,
       status: 'IN_ASTEPTARE',
       total,
       itemi: { create: itemiDeCreat },
@@ -57,6 +60,11 @@ async function creeazaComanda(req, res) {
     },
     include: { itemi: { include: { produs: true } } },
   });
+
+  // O comandă nouă anulează cererea de notă
+  if (vizita.status === 'NOTA_CERUTA') {
+    await prisma.vizita.update({ where: { id: vizitaId }, data: { status: 'ACTIVA', notaCerutaLa: null, metodaPlata: null } });
+  }
 
   res.status(201).json(comanda);
 }
@@ -69,7 +77,7 @@ async function obtineComanda(req, res) {
     include: { itemi: { include: { produs: true } } },
   });
 
-  if (!comanda) {
+  if (!comanda || comanda.vizitaId !== req.vizitaId) {
     return res.status(404).json({ eroare: 'Comandă inexistentă' });
   }
 
@@ -105,7 +113,7 @@ async function actualizeazaStatus(req, res) {
   const id = Number(req.params.id);
   const { status } = req.body;
 
-  const comanda = await prisma.comanda.findUnique({ where: { id } });
+  const comanda = await prisma.comanda.findUnique({ where: { id }, include: { vizita: true } });
 
   if (!comanda) {
     return res.status(404).json({ eroare: 'Comandă inexistentă' });
@@ -117,6 +125,10 @@ async function actualizeazaStatus(req, res) {
     return res.status(409).json({
       eroare: 'Tranziție invalidă din ' + comanda.status + ' în ' + status,
     });
+  }
+
+  if (status === 'IN_PREPARARE' && comanda.vizita?.confirmata === false) {
+    return res.status(409).json({ eroare: 'Ospătarul trebuie să confirme întâi masa' });
   }
 
   const comandaActualizata = await prisma.comanda.update({

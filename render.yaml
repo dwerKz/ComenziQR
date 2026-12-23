@@ -1,0 +1,17 @@
+databases:
+  - name: comenziqr-db
+    plan: free
+services:
+  - type: web
+    name: comenziqr
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm install --include=dev && npm run build && cd ../backend && npm install --include=dev && npx prisma generate && npx prisma migrate deploy
+    startCommand: cd backend && npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: comenziqr-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true

@@ -1,5 +1,21 @@
 const prisma = require('../../lib/prisma');
 
+const pretInvalid = (pret) => pret !== undefined && !(Number(pret) > 0);
+const EROARE_PRET = { eroare: 'Prețul trebuie să fie mai mare ca 0' };
+
+// Happy hour: preț redus între două ore
+const oferta = (b) => {
+  if (b.pretOferta === undefined) return {};
+  return Number(b.pretOferta) > 0
+    ? { pretOferta: Number(b.pretOferta), ofertaDeLa: Number(b.ofertaDeLa) || 0, ofertaPanaLa: Number(b.ofertaPanaLa) || 24 }
+    : { pretOferta: null, ofertaDeLa: null, ofertaPanaLa: null };
+};
+
+const engleza = (b) =>
+  Object.fromEntries(
+    ['numeEn', 'descriereEn', 'ingredienteEn', 'alergeniEn'].filter((k) => b[k] !== undefined).map((k) => [k, b[k] || null])
+  );
+
 async function creeaza(req, res) {
   const { categorieId, nume, descriere, pret, ingrediente, alergeni, imagineUrl, disponibil } =
     req.body;
@@ -7,6 +23,8 @@ async function creeaza(req, res) {
   if (!categorieId || !nume || pret == null) {
     return res.status(400).json({ eroare: 'Categorie, nume și preț sunt obligatorii' });
   }
+
+  if (pretInvalid(pret)) return res.status(400).json(EROARE_PRET);
 
   const produs = await prisma.produs.create({
     data: {
@@ -18,6 +36,8 @@ async function creeaza(req, res) {
       alergeni,
       imagineUrl,
       disponibil: disponibil ?? true,
+      ...oferta(req.body),
+      ...engleza(req.body),
     },
   });
 
@@ -28,6 +48,8 @@ async function actualizeaza(req, res) {
   const id = Number(req.params.id);
   const { categorieId, nume, descriere, pret, ingrediente, alergeni, imagineUrl, disponibil } =
     req.body;
+
+  if (pretInvalid(pret)) return res.status(400).json(EROARE_PRET);
 
   const produs = await prisma.produs.update({
     where: { id },
@@ -40,6 +62,8 @@ async function actualizeaza(req, res) {
       ...(alergeni !== undefined && { alergeni }),
       ...(imagineUrl !== undefined && { imagineUrl }),
       ...(disponibil !== undefined && { disponibil }),
+      ...oferta(req.body),
+      ...engleza(req.body),
     },
   });
 

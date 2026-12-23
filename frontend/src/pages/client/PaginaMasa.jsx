@@ -1,3 +1,7 @@
+import ButonLimba from '../../components/client/ButonLimba.jsx';
+import { t } from '../../utils/i18n.js';
+import ConfirmaStripe from '../../components/client/ConfirmaStripe.jsx';
+import ButonOspatar from '../../components/client/ButonOspatar.jsx';
 import { useState } from 'react';
 import { SesiuneProvider, useSesiune } from '../../context/SesiuneContext.jsx';
 import { CosProvider } from '../../context/CosContext.jsx';
@@ -22,16 +26,17 @@ function EcranAcces() {
 
   return (
     <div className="ecran-acces">
-      <h1>Bine ai venit!</h1>
-      <p className="nota-info">Alege cum vrei să continui pentru a vedea meniul și a comanda.</p>
+      <h1>{t('Bine ai venit!')}</h1>
+      <ButonLimba />
+      <p className="nota-info">{t('Alege cum vrei să continui pentru a vedea meniul și a comanda.')}</p>
 
       {!numeVizibil ? (
         <>
           <button className="buton-principal" onClick={continuaCaVizitator}>
-            Continuă ca vizitator
+            {t('Continuă ca vizitator')}
           </button>
           <button className="buton-secundar" onClick={() => setNumeVizibil(true)}>
-            Identifică-te cu numele tău
+            {t('Identifică-te cu numele tău')}
           </button>
         </>
       ) : (
@@ -39,13 +44,13 @@ function EcranAcces() {
           <input
             className="camp-nume"
             type="text"
-            placeholder="Numele tău"
+            placeholder={t('Numele tău')}
             value={nume}
             onChange={(e) => setNume(e.target.value)}
             autoFocus
           />
           <button className="buton-principal" type="submit">
-            Continuă
+            {t('Continuă')}
           </button>
         </form>
       )}
@@ -64,7 +69,9 @@ function EcranMasa() {
   }
 
   return (
-    <CosProvider>
+    <CosProvider vizitaId={vizitaId}>
+      <ButonOspatar vizitaId={vizitaId} />
+      <ConfirmaStripe vizitaId={vizitaId} />
       <AntetMasa masa={masa} />
 
       {vizualizare === 'meniu' && <Meniu onSelectProdus={selecteazaProdus} />}
@@ -106,7 +113,7 @@ function ContinutMasa() {
   }
 
   if (stare === 'incarcare' || stare === 'init') {
-    return <Incarcare text="Se identifică masa..." />;
+    return <Incarcare text={t('Se identifică masa...')} />;
   }
 
   if (stare === 'eroare') {

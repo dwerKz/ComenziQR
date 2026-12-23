@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 export default function FormularCategorie({ categorie, onSalveaza, onAnuleaza }) {
   const [nume, setNume] = useState(categorie?.nume || '');
+  const [numeEn, setNumeEn] = useState(categorie?.numeEn || '');
   const [ordine, setOrdine] = useState(categorie?.ordine ?? 0);
   const [eroare, setEroare] = useState(null);
   const [seSalveaza, setSeSalveaza] = useState(false);
@@ -15,7 +16,7 @@ export default function FormularCategorie({ categorie, onSalveaza, onAnuleaza })
     setSeSalveaza(true);
     setEroare(null);
     try {
-      await onSalveaza({ nume: nume.trim(), ordine: Number(ordine) });
+      await onSalveaza({ nume: nume.trim(), numeEn: numeEn.trim(), ordine: Number(ordine) });
     } catch (e) {
       setEroare(e.message);
       setSeSalveaza(false);
@@ -30,6 +31,7 @@ export default function FormularCategorie({ categorie, onSalveaza, onAnuleaza })
         onChange={(e) => setNume(e.target.value)}
         autoFocus
       />
+      <input placeholder="Nume în engleză" value={numeEn} onChange={(e) => setNumeEn(e.target.value)} />
       <input
         type="number"
         placeholder="Ordine"

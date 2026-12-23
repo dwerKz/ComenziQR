@@ -12,6 +12,11 @@ export default function FormularProdus({ produs, categorii, categorieImplicita, 
   const [alergeni, setAlergeni] = useState(produs?.alergeni || '');
   const [imagineUrl, setImagineUrl] = useState(produs?.imagineUrl || '');
   const [disponibil, setDisponibil] = useState(produs?.disponibil ?? true);
+  const CAMPURI_EN = { numeEn: 'Nume', descriereEn: 'Descriere', ingredienteEn: 'Ingrediente', alergeniEn: 'Alergeni' };
+  const [en, setEn] = useState(() => Object.fromEntries(Object.keys(CAMPURI_EN).map((k) => [k, produs?.[k] || ''])));
+  const [pretOferta, setPretOferta] = useState(produs?.pretOferta ?? '');
+  const [ofertaDeLa, setOfertaDeLa] = useState(produs?.ofertaDeLa ?? 16);
+  const [ofertaPanaLa, setOfertaPanaLa] = useState(produs?.ofertaPanaLa ?? 18);
   const [seIncarcaImagine, setSeIncarcaImagine] = useState(false);
   const [seSalveaza, setSeSalveaza] = useState(false);
   const [eroare, setEroare] = useState(null);
@@ -49,6 +54,10 @@ export default function FormularProdus({ produs, categorii, categorieImplicita, 
         alergeni: alergeni.trim() || null,
         imagineUrl: imagineUrl || null,
         disponibil,
+        ...en,
+        pretOferta: pretOferta === '' ? null : Number(pretOferta),
+        ofertaDeLa: Number(ofertaDeLa),
+        ofertaPanaLa: Number(ofertaPanaLa),
       });
     } catch (e) {
       setEroare(e.message);
@@ -109,6 +118,28 @@ export default function FormularProdus({ produs, categorii, categorieImplicita, 
       </label>
       {seIncarcaImagine && <p className="nota-info">Se încarcă imaginea...</p>}
       {imagineUrl && <img className="previzualizare-imagine" src={imagineUrl} alt="" />}
+
+      <label>
+        Preț happy hour (opțional)
+        <input type="number" min="0" step="0.01" value={pretOferta} onChange={(e) => setPretOferta(e.target.value)} />
+      </label>
+
+      <label>
+        De la ora
+        <input type="number" min="0" step="1" value={ofertaDeLa} onChange={(e) => setOfertaDeLa(e.target.value)} />
+      </label>
+
+      <label>
+        Până la ora
+        <input type="number" min="0" step="1" value={ofertaPanaLa} onChange={(e) => setOfertaPanaLa(e.target.value)} />
+      </label>
+
+      {Object.entries(CAMPURI_EN).map(([k, eticheta]) => (
+        <label key={k}>
+          {eticheta} (engleză)
+          <input value={en[k]} onChange={(e) => setEn({ ...en, [k]: e.target.value })} />
+        </label>
+      ))}
 
       <label className="camp-checkbox">
         <input

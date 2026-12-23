@@ -14,6 +14,12 @@ async function requestAdmin(path, token, options = {}) {
     throw new Error('Se pare că ai pierdut conexiunea la internet.');
   }
 
+  // Sesiune expirată: înapoi la login
+  if (response.status === 401 && token) {
+    localStorage.removeItem('admin_token');
+    window.location.assign('/admin/login');
+  }
+
   if (response.status === 204) return null;
 
   let data;
@@ -129,3 +135,7 @@ export function regenereazaTokenMasa(token, id) {
 export function inchideVizita(token, vizitaId) {
   return requestAdmin('/admin/vizite/' + vizitaId + '/inchide', token, { method: 'PATCH' });
 }
+
+export const getStatistici = (token) => requestAdmin('/admin/statistici', token);
+export const preluat = (token, vizitaId) => requestAdmin('/admin/vizite/' + vizitaId + '/preluat', token, { method: 'POST' });
+export const confirmaMasa = (token, vizitaId) => requestAdmin('/admin/vizite/' + vizitaId + '/confirma', token, { method: 'POST' });
